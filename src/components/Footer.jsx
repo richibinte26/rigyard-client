@@ -29,7 +29,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="border-t border-white/15 py-4 text-center text-sm opacity-70">
-            © {new Date().getFullYear()} RigYard. All rights reserved.
+            © 2026 RigYard. All rights reserved.
       </p>
     </footer>
   );

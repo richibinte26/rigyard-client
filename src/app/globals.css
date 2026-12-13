@@ -1,25 +1,57 @@
-:root {
-  --background: #f6f4ef;
-  --foreground: #1e2124;
-  --card: #ffffff;
-  --card-foreground: #1e2124;
-  --primary: #f2a900;
-  --primary-foreground: #1e2124;
-  --muted: #ece9e1;
-  --muted-foreground: #55595e;
-  --accent: #ece9e1;
-  --accent-foreground: #1e2124;
-  --border: #ddd8cc;
-  --ring: #b07a00;
-}
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #b42318;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
   --font-sans: var(--font-body);
   --font-heading: var(--font-display);
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
+:root {
+  --background: #f6f4ef;
+  --foreground: #1e2124;
+  --card: #ffffff;
+  --primary: #f2a900;
+  --muted: #ece9e1;
+  --muted-foreground: #55595e;
+  --border: #ddd8cc;
+  --ring: #b07a00;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
 }
 
 .hazard-stripe {

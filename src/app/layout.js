@@ -1,3 +1,4 @@
+import { Toaster } from "@/components/ui/sonner";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   );

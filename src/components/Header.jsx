@@ -1,11 +1,12 @@
 "use client";
-
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import Logo from "../components/Logo";
 import { buttonVariants } from "../components/ui/button";
+import { toast } from "sonner";
+import { authClient } from "@/lib/auth-client";
 
 const links = [
   { href: "/", label: "Home" },
@@ -16,6 +17,14 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setOpen(false);
+    const { data: session, isPending } = authClient.useSession();
+
+  async function handleLogout() {
+    const { error } = await authClient.signOut();
+    if (error) return toast.error("Logout failed");
+    close();
+    toast.success("Logged out");
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
@@ -45,12 +54,25 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <Link href="/login" onClick={close} className={buttonVariants({ variant: "outline" })}>
-            Login
-          </Link>
-          <Link href="/register" onClick={close} className={buttonVariants()}>
-            Register
-          </Link>
+                    {!isPending && (session ? (
+            <>
+              <Link href="/dashboard" onClick={close} className="font-medium">
+                Dashboard
+              </Link>
+              <button type="button" onClick={handleLogout} className={buttonVariants({ variant: "outline" })}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" onClick={close} className={buttonVariants({ variant: "outline" })}>
+                Login
+              </Link>
+              <Link href="/register" onClick={close} className={buttonVariants()}>
+                Register
+              </Link>
+            </>
+          ))}
         </nav>
       </div>
     </header>
