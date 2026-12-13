@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import FormField from "@/components/FormField";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import GoogleButton from "@/components/GoogleButton"; 
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -40,6 +41,7 @@ export default function RegisterPage() {
         <Button type="submit" className="w-full" disabled={loading}>
           {loading ? "Creating account..." : "Register"}
         </Button>
+                <GoogleButton />
         <p className="text-center text-sm">
           Already have an account? <Link href="/login" className="font-semibold underline">Login</Link>
         </p>

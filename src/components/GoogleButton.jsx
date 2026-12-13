@@ -1,0 +1,23 @@
+"use client";
+
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
+
+export default function GoogleButton() {
+  async function handleClick() {
+    sessionStorage.setItem("googleLogin", "1");
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/",
+      errorCallbackURL: "/login",
+    });
+    if (error) toast.error(error.message || "Google login failed");
+  }
+
+  return (
+    <Button type="button" variant="outline" className="w-full" onClick={handleClick}>
+      Continue with Google
+    </Button>
+  );
+}
