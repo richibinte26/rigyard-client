@@ -10,6 +10,12 @@ const db = client.db(process.env.DB_NAME || "rigyard");
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
+    socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    },
+  },
   user: {
     additionalFields: {
       // input: false stops users from choosing their own role
