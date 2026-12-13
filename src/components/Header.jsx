@@ -7,6 +7,7 @@ import Logo from "../components/Logo";
 import { buttonVariants } from "../components/ui/button";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { useEffect, useState } from "react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -18,6 +19,12 @@ export default function Header() {
   const pathname = usePathname();
   const close = () => setOpen(false);
     const { data: session, isPending } = authClient.useSession();
+      useEffect(() => {
+    if (session && sessionStorage.getItem("googleLogin")) {
+      sessionStorage.removeItem("googleLogin");
+      toast.success("Logged in with Google");
+    }
+  }, [session]);
 
   async function handleLogout() {
     const { error } = await authClient.signOut();
