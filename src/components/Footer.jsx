@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "@/components/Logo";
+import Logo from "../components/Logo";
 
 export default function Footer() {
   return (
@@ -29,7 +29,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="border-t border-white/15 py-4 text-center text-sm opacity-70">
-        © {new Date().getFullYear()} RigYard. All rights reserved.
+            © {new Date().getFullYear()} RigYard. All rights reserved.
       </p>
     </footer>
   );
