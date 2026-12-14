@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { apiFetch, getToken } from "@/lib/apiFetch";
 import FavoriteButton from "@/components/equipment/FavoriteButton";
+import BookingModal from "@/components/equipment/BookingModal";
 
 const PERIOD = { daily: "day", weekly: "week", monthly: "month" };
 
@@ -60,6 +61,8 @@ export default function EquipmentDetailsPage() {
             ))}
           </dl>
           <FavoriteButton equipmentId={item._id} />
+          
+          <BookingModal item={item} />
         </div>
       </div>
 
