@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
+import { jwt } from "better-auth/plugins";
 
 const client = globalThis.mongoClient ?? new MongoClient(process.env.MONGODB_URI);
 globalThis.mongoClient = client;
@@ -9,6 +10,7 @@ const db = client.db(process.env.DB_NAME || "rigyard");
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
+    plugins: [jwt()],
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
     socialProviders: {
     google: {

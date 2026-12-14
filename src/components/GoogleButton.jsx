@@ -3,6 +3,7 @@
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import { FcGoogle } from "react-icons/fc";
 
 export default function GoogleButton() {
   async function handleClick() {
@@ -16,7 +17,13 @@ export default function GoogleButton() {
   }
 
   return (
-    <Button type="button" variant="outline" className="w-full" onClick={handleClick}>
+    <Button
+      type="button"
+      variant="outline"
+      className="w-full gap-2"
+      onClick={handleClick}
+    >
+      <FcGoogle className="size-5" />
       Continue with Google
     </Button>
   );
