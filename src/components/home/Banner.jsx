@@ -4,8 +4,8 @@ import Reveal from "@/components/Reveal";
 export default function Banner() {
   return (
     <section className="relative bg-stone-900">
-      {/* Put your photo at public/banner.jpg */}
-      <div className="absolute inset-0 bg-[url('/banner.jpg')] bg-cover bg-center opacity-40" />
+      {/* Put your photo at public/banner.jpeg */}
+      <div className="absolute inset-0 bg-[url('/banner.jpeg')] bg-cover bg-center opacity-40" />
       <Reveal className="relative mx-auto max-w-6xl px-4 py-24 md:py-36">
         <h1 className="max-w-2xl text-4xl font-extrabold tracking-tight text-stone-50 md:text-6xl">
           Rent the gear. Get the job done.
