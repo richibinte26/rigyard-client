@@ -23,7 +23,9 @@ export default function LoginPage() {
 
     if (error) return toast.error(error.message || "Login failed");
     toast.success("Logged in");
-    router.push("/");
+    const target = new URLSearchParams(window.location.search).get("redirect") || "/";
+    const url = new URL(target, window.location.origin);
+    router.push(url.origin === window.location.origin ? url.pathname + url.search : "/");
   }
 
   return (

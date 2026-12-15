@@ -28,6 +28,7 @@ export default function DashboardLayout({ children }) {
   if (!role) return <p className="p-8">Loading dashboard...</p>;
 
   const links = [
+    ...(role === "owner" || role === "admin" ? [["Analytics", "/dashboard/analytics"]] : []),
     ...(role === "customer" ? [["My Rentals", "/dashboard/rentals"], ["Favorites", "/dashboard/favorites"]] : []),
     ...(role === "owner" ? [["Add Equipment", "/dashboard/add-equipment"], ["My Equipment", "/dashboard/my-equipment"], ["My Equipment Rental", "/dashboard/equipment-rentals"]] : []),
     ...(role === "admin" ? [["All Users", "/dashboard/users"], ["All Equipment", "/dashboard/all-equipment"], ["All Rentals", "/dashboard/all-rentals"]] : []),
