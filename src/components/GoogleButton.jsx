@@ -10,7 +10,12 @@ export default function GoogleButton() {
     sessionStorage.setItem("googleLogin", "1");
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: (() => {
+  const target = new URLSearchParams(window.location.search).get("redirect") || "/";
+  // Only allow addresses on this site
+  const url = new URL(target, window.location.origin);
+  return url.origin === window.location.origin ? url.pathname + url.search : "/";
+    })(),
       errorCallbackURL: "/login",
     });
     if (error) toast.error(error.message || "Google login failed");
