@@ -1,49 +1,50 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
-import FormField from "@/components/FormField";
-import { Button } from "@/components/ui/button";
-import { api } from "@/lib/api";
-import { authClient } from "@/lib/auth-client";
+import { apiFetch, getToken } from "@/lib/apiFetch";
+
+const FIELDS = [["name", "Name"], ["image", "Profile image URL"], ["phone", "Phone number"], ["address", "Address"]];
 
 export default function ProfilePage() {
-  const { refetch } = authClient.useSession();
-  const [profile, setProfile] = useState(null);
-  const [saving, setSaving] = useState(false);
+  const [user, setUser] = useState(null);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
-    api("/api/users/me").then(setProfile).catch((e) => toast.error(e.message));
+    getToken()
+      .then((token) => apiFetch("/api/users/me", token))
+      .then((data) => setUser(data.user ?? data))
+      .catch((err) => setMessage(err.message));
   }, []);
 
-  async function handleSubmit(event) {
+  async function save(event) {
     event.preventDefault();
-    const body = Object.fromEntries(new FormData(event.currentTarget));
-    setSaving(true);
+    const values = Object.fromEntries(new FormData(event.currentTarget));
     try {
-      setProfile(await api("/api/users/me", { method: "PATCH", body }));
-      refetch();
-      toast.success("Profile updated");
-    } catch (error) {
-      toast.error(error.message);
+      await apiFetch("/api/users/me", await getToken(), { method: "PATCH", body: JSON.stringify(values) });
+      setUser({ ...user, ...values });
+      setMessage("Profile saved");
+    } catch (err) {
+      setMessage(err.message);
     }
-    setSaving(false);
   }
 
-  if (!profile) return <p>Loading profile...</p>;
+  if (!user) return <p>{message || "Loading profile..."}</p>;
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-xl space-y-4 rounded-xl border bg-card p-6">
-      <h1 className="text-3xl font-bold">My Profile</h1>
-      {profile.image && (
-        <img src={profile.image} alt={profile.name} className="size-20 rounded-full object-cover" />
-      )}
-      <p className="text-sm text-muted-foreground">{profile.email} · {profile.role}</p>
-      <FormField label="Name" name="name" defaultValue={profile.name} />
-      <FormField label="Photo link" name="image" type="url" required={false} defaultValue={profile.image || ""} />
-      <FormField label="Phone number" name="phone" required={false} defaultValue={profile.phone || ""} />
-      <FormField label="Address" name="address" required={false} defaultValue={profile.address || ""} />
-      <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save changes"}</Button>
-    </form>
+    <div className="max-w-lg">
+      <h1 className="mb-6 text-3xl font-bold tracking-tight">Profile</h1>
+      {user.image && <img src={user.image} alt="" className="mb-4 size-24 rounded-full object-cover" />}
+      <p className="mb-4">{user.email}</p>
+      <form onSubmit={save} className="space-y-4">
+        {FIELDS.map(([key, label]) => (
+          <label key={key} className="block font-semibold">
+            {label}
+            <input name={key} defaultValue={user[key] ?? ""} required={key === "name"} className="mt-1 w-full rounded-md border border-stone-300 bg-white px-3 py-2 font-normal text-stone-900" />
+          </label>
+        ))}
+        <button type="submit" className="rounded-md bg-amber-400 px-4 py-2 font-semibold text-stone-900 hover:bg-amber-300">Save profile</button>
+        {message && <p role="status">{message}</p>}
+      </form>
+    </div>
   );
 }
