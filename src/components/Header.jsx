@@ -8,6 +8,8 @@ import { buttonVariants } from "../components/ui/button";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
+
 
 const links = [
   { href: "/", label: "Home" },
@@ -61,6 +63,7 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          <ThemeToggle />
                     {!isPending && (session ? (
             <>
               <Link href="/dashboard" onClick={close} className="font-medium">
