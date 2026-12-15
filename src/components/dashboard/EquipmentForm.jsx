@@ -40,7 +40,8 @@ export default function EquipmentForm({ item }) {
         method: item ? "PATCH" : "POST",
         body: JSON.stringify(values),
       });
-      router.push("/dashboard/my-equipment");
+      if (item) router.back();
+    else router.push("/dashboard/my-equipment");
     } catch (err) {
       setError(err.message);
       setBusy(false);

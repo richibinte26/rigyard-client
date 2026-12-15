@@ -30,6 +30,7 @@ export default function DashboardLayout({ children }) {
   const links = [
     ...(role === "customer" ? [["My Rentals", "/dashboard/rentals"], ["Favorites", "/dashboard/favorites"]] : []),
     ...(role === "owner" ? [["Add Equipment", "/dashboard/add-equipment"], ["My Equipment", "/dashboard/my-equipment"], ["My Equipment Rental", "/dashboard/equipment-rentals"]] : []),
+    ...(role === "admin" ? [["All Users", "/dashboard/users"], ["All Equipment", "/dashboard/all-equipment"], ["All Rentals", "/dashboard/all-rentals"]] : []),
     ["Profile", "/dashboard/profile"],
   ];
 
