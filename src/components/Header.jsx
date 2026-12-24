@@ -66,14 +66,8 @@ export default function Header() {
           {!isPending &&
             (session ? (
               <>
-                <UserMenu user={session.user} onNavigate={close} />
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className={buttonVariants({ variant: "outline" })}
-                >
-                  Logout
-                </button>
+                <UserMenu user={session.user} onNavigate={close} onLogout={handleLogout} />
+                
               </>
             ) : (
               <>
