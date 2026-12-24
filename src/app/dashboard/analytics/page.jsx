@@ -1,22 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { apiFetch, getToken } from "@/lib/apiFetch";
+import { authClient } from "@/lib/auth-client";
 
 export default function AnalyticsPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const { data: session } = authClient.useSession();
 
   useEffect(() => {
-    async function load() {
-      const token = await getToken();
-      const me = await apiFetch("/api/users/me", token);
-      const role = (me.user ?? me).role;
-      setData(await apiFetch(`/api/analytics/${role}`, token));
-    }
-    load().catch((e) => setError(e.message));
-  }, []);
+    if (!session) return;
+    getToken()
+      .then((token) => apiFetch(`/api/analytics/${session.user.role}`, token))
+      .then(setData)
+      .catch((e) => setError(e.message));
+  }, [session]);
 
   if (error) return <p role="alert">{error}</p>;
   if (!data) return <p>Loading analytics...</p>;
@@ -26,7 +34,10 @@ export default function AnalyticsPage() {
       <h1 className="mb-6 text-3xl font-bold tracking-tight">Analytics</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data.stats.map(([label, value]) => (
-          <div key={label} className="rounded-lg border border-stone-200 bg-white p-5 text-stone-900">
+          <div
+            key={label}
+            className="rounded-lg border border-stone-200 bg-white p-5 text-stone-900"
+          >
             <p className="text-stone-600">{label}</p>
             <p className="mt-1 text-3xl font-bold">{value}</p>
           </div>
@@ -44,7 +55,12 @@ export default function AnalyticsPage() {
               <XAxis dataKey="month" />
               <YAxis allowDecimals={false} />
               <Tooltip />
-              <Bar dataKey="value" name={data.chartTitle} fill="#f59e0b" maxBarSize={60} />
+              <Bar
+                dataKey="value"
+                name={data.chartTitle}
+                fill="#f59e0b"
+                maxBarSize={60}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
