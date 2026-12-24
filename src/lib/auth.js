@@ -4,6 +4,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
 import { jwt } from "better-auth/plugins";
+import { attachDatabasePool } from "@vercel/functions";
 
 if (!process.env.MONGODB_URI) {
   throw new Error("MONGODB_URI is missing");
