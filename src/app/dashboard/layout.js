@@ -1,32 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { apiFetch, getToken } from "@/lib/apiFetch";
+import { usePathname, useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 export default function DashboardLayout({ children }) {
   const pathname = usePathname();
-  const [role, setRole] = useState(null);
-  const [error, setError] = useState("");
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
 
   useEffect(() => {
-    async function load() {
-      try {
-        const token = await getToken();
-        if (!token) return window.location.assign("/login");
-        const data = await apiFetch("/api/users/me", token);
-        setRole((data.user ?? data).role);
-      } catch (err) {
-        setError(err.message);
-      }
-    }
-    load();
-  }, []);
+    if (!isPending && !session) router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+  }, [isPending, session, pathname, router]);
 
-  if (error) return <p className="p-8" role="alert">{error}</p>;
-  if (!role) return <p className="p-8">Loading dashboard...</p>;
+  if (isPending || !session) return <p className="p-8">Loading dashboard...</p>;
 
+  const role = session.user.role ?? "customer";
   const links = [
     ...(role === "owner" || role === "admin" ? [["Analytics", "/dashboard/analytics"]] : []),
     ...(role === "customer" ? [["My Rentals", "/dashboard/rentals"], ["Favorites", "/dashboard/favorites"]] : []),
