@@ -18,7 +18,7 @@ export default function DashboardLayout({ children }) {
 
   const role = session.user.role ?? "customer";
   const links = [
-    ...(role === "owner" || role === "admin" ? [["Analytics", "/dashboard/analytics"]] : []),
+    ["Analytics", "/dashboard/analytics"],
     ...(role === "customer" ? [["My Rentals", "/dashboard/rentals"], ["Favorites", "/dashboard/favorites"]] : []),
     ...(role === "owner" ? [["Add Equipment", "/dashboard/add-equipment"], ["My Equipment", "/dashboard/my-equipment"], ["My Equipment Rental", "/dashboard/equipment-rentals"]] : []),
     ...(role === "admin" ? [["All Users", "/dashboard/users"], ["All Equipment", "/dashboard/all-equipment"], ["All Rentals", "/dashboard/all-rentals"]] : []),
