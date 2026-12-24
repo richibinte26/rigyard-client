@@ -13,6 +13,7 @@ export default function AllEquipmentPage() {
         const url = `/api/equipment/${item._id}`;
         return (
           <>
+            
             <td className="p-3">{item.name}</td>
             <td className="p-3">{item.owner?.name}</td>
             <td className="p-3">{item.category}</td>
