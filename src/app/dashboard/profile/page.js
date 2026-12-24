@@ -1,49 +1,54 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { apiFetch, getToken } from "@/lib/apiFetch";
+import { useState } from "react";
+import { toast } from "sonner";
+import Avatar from "@/components/Avatar";
+import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
+import { uploadImage } from "@/lib/uploadImage";
 
-const FIELDS = [["name", "Name"], ["image", "Profile image URL"], ["phone", "Phone number"], ["address", "Address"]];
+const input = "mt-1 w-full rounded-md border bg-background px-3 py-2 font-normal";
 
 export default function ProfilePage() {
-  const [user, setUser] = useState(null);
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    getToken()
-      .then((token) => apiFetch("/api/users/me", token))
-      .then((data) => setUser(data.user ?? data))
-      .catch((err) => setMessage(err.message));
-  }, []);
+  const { data: session, isPending } = authClient.useSession();
+  const [saving, setSaving] = useState(false);
 
   async function save(event) {
     event.preventDefault();
-    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const { name, phone, address, photo } = Object.fromEntries(new FormData(event.currentTarget));
+    setSaving(true);
     try {
-      await apiFetch("/api/users/me", await getToken(), { method: "PATCH", body: JSON.stringify(values) });
-      setUser({ ...user, ...values });
-      setMessage("Profile saved");
+      const image = photo?.size ? await uploadImage(photo) : undefined;
+      const { error } = await authClient.updateUser({ name, phone, address, ...(image && { image }) });
+      if (error) throw new Error(error.message || "Could not save your profile");
+      toast.success("Profile saved");
     } catch (err) {
-      setMessage(err.message);
+      toast.error(err.message);
     }
+    setSaving(false);
   }
 
-  if (!user) return <p>{message || "Loading profile..."}</p>;
+  if (isPending || !session) return <p>Loading profile...</p>;
+  const user = session.user;
 
   return (
     <div className="max-w-lg">
       <h1 className="mb-6 text-3xl font-bold tracking-tight">Profile</h1>
-      {user.image && <img src={user.image} alt="" className="mb-4 size-24 rounded-full object-cover" />}
-      <p className="mb-4">{user.email}</p>
-      <form onSubmit={save} className="space-y-4">
-        {FIELDS.map(([key, label]) => (
-          <label key={key} className="block font-semibold">
-            {label}
-            <input name={key} defaultValue={user[key] ?? ""} required={key === "name"} className="mt-1 w-full rounded-md border border-stone-300 bg-white px-3 py-2 font-normal text-stone-900" />
-          </label>
-        ))}
-        <button type="submit" className="rounded-md bg-amber-400 px-4 py-2 font-semibold text-stone-900 hover:bg-amber-300">Save profile</button>
-        {message && <p role="status">{message}</p>}
+      <div className="mb-6 flex items-center gap-4">
+        <Avatar user={user} className="size-20 text-3xl" />
+        <div>
+          <p className="font-semibold">{user.email}</p>
+          <p className="capitalize text-muted-foreground">{user.role ?? "customer"}</p>
+        </div>
+      </div>
+
+      {/* The key reloads the form after the session changes */}
+      <form key={`${user.name}${user.image}${user.phone}${user.address}`} onSubmit={save} className="space-y-4">
+        <label className="block font-semibold">Name<input name="name" defaultValue={user.name} required className={input} /></label>
+        <label className="block font-semibold">Phone number<input name="phone" type="tel" defaultValue={user.phone ?? ""} className={input} /></label>
+        <label className="block font-semibold">Address<input name="address" defaultValue={user.address ?? ""} className={input} /></label>
+        <label className="block font-semibold">Upload or change photo<input name="photo" type="file" accept="image/*" className={input} /></label>
+        <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save profile"}</Button>
       </form>
     </div>
   );
