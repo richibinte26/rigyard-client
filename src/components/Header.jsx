@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-
+import Avatar from "./Avatar";
 
 const links = [
   { href: "/", label: "Home" },
@@ -20,8 +20,8 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setOpen(false);
-    const { data: session, isPending } = authClient.useSession();
-      useEffect(() => {
+  const { data: session, isPending } = authClient.useSession();
+  useEffect(() => {
     if (session && sessionStorage.getItem("googleLogin")) {
       sessionStorage.removeItem("googleLogin");
       toast.success("Logged in with Google");
@@ -64,25 +64,46 @@ export default function Header() {
             </Link>
           ))}
           <ThemeToggle />
-                    {!isPending && (session ? (
-            <>
-              <Link href="/dashboard" onClick={close} className="font-medium">
-                Dashboard
-              </Link>
-              <button type="button" onClick={handleLogout} className={buttonVariants({ variant: "outline" })}>
-                Logout
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href="/login" onClick={close} className={buttonVariants({ variant: "outline" })}>
-                Login
-              </Link>
-              <Link href="/register" onClick={close} className={buttonVariants()}>
-                Register
-              </Link>
-            </>
-          ))}
+          {!isPending &&
+            (session ? (
+              <>
+                <Link
+                  href="/dashboard/profile"
+                  onClick={close}
+                  aria-label="Your profile"
+                >
+                  <Avatar user={session.user} className="size-8" />
+                </Link>
+                
+                <Link href="/dashboard" onClick={close} className="font-medium">
+                  Dashboard
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={close}
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={close}
+                  className={buttonVariants()}
+                >
+                  Register
+                </Link>
+              </>
+            ))}
         </nav>
       </div>
     </header>
