@@ -9,8 +9,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-import Avatar from "./Avatar";
-
+import UserMenu from "./UserMenu";
 const links = [
   { href: "/", label: "Home" },
   { href: "/equipment", label: "All Equipment" },
@@ -67,17 +66,7 @@ export default function Header() {
           {!isPending &&
             (session ? (
               <>
-                <Link
-                  href="/dashboard/profile"
-                  onClick={close}
-                  aria-label="Your profile"
-                >
-                  <Avatar user={session.user} className="size-8" />
-                </Link>
-                
-                <Link href="/dashboard" onClick={close} className="font-medium">
-                  Dashboard
-                </Link>
+                <UserMenu user={session.user} onNavigate={close} />
                 <button
                   type="button"
                   onClick={handleLogout}
