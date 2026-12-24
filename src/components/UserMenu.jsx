@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Avatar from "./Avatar";
 
-export default function UserMenu({ user, onNavigate }) {
+export default function UserMenu({ user, onNavigate, onLogout }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -26,6 +26,10 @@ export default function UserMenu({ user, onNavigate }) {
     setOpen(false);
     onNavigate?.();
   };
+  const logout = () => {
+    setOpen(false);
+    onLogout();
+  };
   const item = "block px-4 py-2 font-medium hover:bg-muted";
 
   return (
@@ -42,13 +46,40 @@ export default function UserMenu({ user, onNavigate }) {
       </button>
 
       {open && (
-        <div role="menu" className="absolute left-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-md border bg-background shadow-lg md:left-auto md:right-0">
+        <div
+          role="menu"
+          className="absolute left-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-md border bg-background shadow-lg md:left-auto md:right-0"
+        >
           <div className="border-b px-4 py-3">
             <p className="truncate font-semibold">{user.name}</p>
-            <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+            <p className="truncate text-sm text-muted-foreground">
+              {user.email}
+            </p>
           </div>
-          <Link href="/dashboard" role="menuitem" onClick={pick} className={item}>Dashboard</Link>
-          <Link href="/dashboard/profile" role="menuitem" onClick={pick} className={item}>Update profile</Link>
+          <Link
+            href="/dashboard"
+            role="menuitem"
+            onClick={pick}
+            className={item}
+          >
+            Dashboard
+          </Link>
+          <Link
+            href="/dashboard/profile"
+            role="menuitem"
+            onClick={pick}
+            className={item}
+          >
+            Update profile
+          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={logout}
+            className={`${item} w-full border-t text-left`}
+          >
+            Logout
+          </button>
         </div>
       )}
     </div>
