@@ -20,6 +20,7 @@ export default function AllRentalsPage() {
           <td className="p-3 capitalize">{r.paymentStatus}</td>
           <td className="p-3">
             <select aria-label={`Status of ${r.equipmentName}`} value={r.bookingStatus} onChange={(e) => act(`/api/admin/bookings/${r._id}`, "PATCH", { bookingStatus: e.target.value })} className="rounded-md border bg-white p-1 text-stone-900">
+              <option value="pending">Pending</option>
               <option value="confirmed">Confirmed</option>
               <option value="completed">Completed</option>
               <option value="cancelled">Cancelled</option>
